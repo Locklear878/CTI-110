@@ -1,3 +1,9 @@
+# Locklear, Chelsea
+# DHW1
+# CTI 110
+# 11/19/26
+# Database 
+
 import sqlite3
 
 # Connect to SQLite database file (creates file if it doesn't exist)
@@ -18,6 +24,14 @@ cursor.execute("DROP TABLE IF EXISTS users")
 cursor.execute("""
 CREATE TABLE users (
     user_id INTEGER PRIMARY KEY,
+    first_name TEXT,
+    last_name TEXT,
+    email TEXT,
+    username TEXT,
+    password_hash TEXT,
+    signup_date DATE,
+    country TEXT,
+    age INTEGER
 )""")
 
 # STEP 2: Insert sample fake users
@@ -26,7 +40,18 @@ CREATE TABLE users (
 # Each user has 8 values, in this order (user_id is NOT included):
 # first_name, last_name, email, username, password_hash, signup_date, country, age
 
-users = [('Naruto', 'Uzamaki', 'ramen@example.com', 'naruto_u', 'LoveRamen1', '2026-06-01', 'JAPAN', 16),]
+users = [
+        ('Naruto', 'Uzamaki', 'ramen@example.com', 'naruto_u', 'LoveRamen1', '2026-06-01', 'JAPAN', 16),
+         ('Edward', 'Elric', 'ed.elric@amestris.gov', 'FullmetalAlchemist', '$2b$12$8K1p', '2022-02-03', 'Germany', 16),
+         ('Spike', 'Spiegel', 'spike@bebop.space','SpaceCowboy98', '$2b$12$LQv3c', '2021-11-19', 'Mars', 27),
+         ('Mikasa', 'Ackerman', 'm.ackerman@paradis.org', 'ScarfProtector','$2b$12$92IXUNp','2023-02-10', 'Germany', 19),
+         ('Monkey', 'Luffy', 'luffy@thousand-sunny.sea', 'PireateKingMeat', '$2b$12$V52h3G7/','2020-05-05', 'Brazil', 19),
+         ('Levi', 'Ackerman', 'levi.clean@surveycorps.com', 'CleanFreakCaptain', 'B2vC5xZ7qW1eR3yUi', '2021-12-25', 'France', 34),
+         ('Eren', 'Yeager', 'eren.yeager@shiganshina.net', 'FreedomSeeker', '7M4n1B8vC2xZ', '2023-02-28', 'Germany',19),
+         ('Light', 'Yagami', 'l.yagmai@taskforce.jp', 'KiraJustice', '1Q2w3E4r5T6', '2022-02-28', 'Japan', 18),
+         ('Lelouch', 'ViBritannia', 'zero@blacknights.org', 'GeassCommander', '6Z7x8C9v0B1n2M3a4S5dFg', '2021-12-05', 'United Kingdom', 18),
+         ('Goku', 'Son', 'son.goku@capesulecorp.ip', 'SaiyanWarrior', '3A8f9K2mN5pQ7rT1vX4zYb', '2020-04-16', 'Japan', 18),
+]
 
 
 #------------------------------------------------------------------------------------
